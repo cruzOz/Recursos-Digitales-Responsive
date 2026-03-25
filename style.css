@@ -1,0 +1,212 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: black;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; 
+}
+
+.page-container {
+    width: 100%;
+    margin: 0; 
+}
+
+/* --- ESTILO PARA MARCADO DE IMÁGENES ELÍPTICAS --- */
+.placeholder-circle {
+    border: 1px solid black;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- SECCIÓN 1: HEADER --- */
+.main-header {
+    background-color: #d8d8d8; 
+    border-bottom: 2px solid black;
+    padding: 10px 5%; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logos {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Control individual de logos */
+.logo-itvo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-informatica {
+    height: 40px; 
+    width: auto;
+    object-fit: contain;
+}
+
+/* Estilo para los enlaces del menú */
+.main-nav a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+.main-nav a:hover {
+    text-decoration: underline;
+}
+
+/* --- SECCIÓN 2: TÍTULO --- */
+.title-section {
+    background-color: #f1f1f1;
+    border-bottom: 2px solid black;
+    padding: 40px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title-section h1 {
+    font-size: 32px;
+    font-weight: lighter;
+}
+
+.title-img {
+    width: 150px;
+    height: 150px;
+    background-color: #d8d8d8;
+}
+
+/* --- SECCIÓN 3: DESCRIPCIÓN GENERAL --- */
+.main-description {
+    background-color: #d8d8d8;
+    border-bottom: 2px solid black;
+    padding: 30px 5%;
+}
+
+.main-description p {
+    font-style: italic;
+    font-weight: bold;
+}
+
+/* --- SECCIÓN 4: CUADRÍCULA DE RECURSOS --- */
+.resources-grid {
+    background-color: #f1f1f1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid black;
+}
+
+.resource-card {
+    border: 0.5px solid black; 
+    padding: 40px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 40px;
+}
+
+.resource-img {
+    width: 120px;
+    height: 120px;
+    background-color: #d8d8d8;
+    flex-shrink: 0;
+}
+
+.resource-text {
+    font-style: italic;
+    font-weight: bold;
+}
+
+/* --- SECCIÓN 5: FOOTER --- */
+.main-footer {
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #ccc;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid black;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* =========================================================
+   MEDIA QUERY: DISEÑO RESPONSIVO (MÓVIL)
+   ========================================================= */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .main-nav {
+        margin-top: 10px;
+    }
+
+    .main-nav a {
+        margin: 0 10px;
+    }
+
+    .title-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .logo-itvo { height: 50px; }
+    .logo-informatica { height: 35px; }
+}
+
+/* Estilo para la imagen dentro del círculo */
+.img-dentro-circulo {
+    width: 100%;       /* Ocupa todo el ancho del círculo */
+    height: 100%;      /* Ocupa todo el alto del círculo */
+    border-radius: 50%; /* Asegura que la imagen también se recorte en círculo */
+    object-fit: cover;  /* Importante: la imagen se ajusta sin deformarse */
+    display: block;
+}
+
+/* Ajuste opcional para el contenedor si quieres que no tenga fondo gris al tener foto */
+.placeholder-circle.resource-img {
+    overflow: hidden;   /* Corta cualquier parte de la imagen que intente salirse */
+    background-color: transparent; /* Quitamos el gris para que luzca la foto */
+    border: 2px solid black; /* Mantiene el borde definido en la actividad */
+}
